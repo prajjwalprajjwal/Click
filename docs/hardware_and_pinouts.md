@@ -8,9 +8,9 @@ This document provides the authoritative hardware reference for the Clicker proj
 >    - KiCad & PCBA Files: `hardware/PCB/Click4/` (`Click4.kicad_sch`, `Click4.kicad_pcb`, `Click4.step`).
 >    - CAD Enclosure: SolidWorks assemblies and 3D printable STLs in `hardware/Enclosure/`.
 >    - Turnkey Fab Packages: JLCPCB PCBA and JLC3DP printing archives in `hardware/V4 Production Files/`.
->    - Features the Raspberry Pi **RP2354A** MCU (Dual Cortex-M33 with 4MB embedded QSPI Flash).
+>    - Features the Raspberry Pi **RP2354A** MCU (Dual Cortex-M33 / Hazard3 RISC-V with 2MB co-packaged stacked QSPI flash, native USB 2.0 PHY).
 >    - Active default PlatformIO environment: `env:rp2354` in `platformio.ini`.
->    - Supports native in-browser WebUSB (Picoboot) flashing, UF2 drag-and-drop, and USB CDC serial telemetry.
+>    - Supports driverless Chrome WebSerial flashing (1200-baud double-tap reset), native UF2 drag-and-drop flashing via `BOOTSEL`, in-browser WebUSB (Picoboot) flashing, and USB CDC serial telemetry.
 > 2. **Click 1 (ESP32-WROOM-32E) - Initial Hand-Assembled Prototype**:
 >    - KiCad Files: `hardware/PCB/Click1/` (`click.kicad_sch`, `click.kicad_pcb`).
 >    - Maintained for legacy compatibility under `env:esp32doit-devkit-v1`.
@@ -20,23 +20,24 @@ This document provides the authoritative hardware reference for the Clicker proj
 ## Active Hardware Pinout & Specs (Click 4 PCBA - Raspberry Pi RP2354A)
 *Authoritative pin routing defined in [`firmware/src/system/PinConfig.h`](file:///Users/prajjwal/Documents/GitHub/Click/firmware/src/system/PinConfig.h)*
 
-- **Microcontroller**: Raspberry Pi RP2354A (QFN-56 package, 30 GPIOs: GP0–GP29, 512KB SRAM, 4MB on-chip QSPI Flash)
+- **Microcontroller**: Raspberry Pi RP2354A (QFN-56 package, 30 GPIOs: GP0 to GP29, Dual Cortex-M33 / Hazard3 RISC-V, 512KB SRAM, 2MB co-packaged stacked QSPI flash, native USB 2.0 PHY)
 - **Display & RTC I2C Bus (`CLICK_I2C = Wire1`)**:
   - **SDA**: `GP2` (I2C1 SDA, Pin 4)
   - **SCL**: `GP3` (I2C1 SCL, Pin 5)
   - **Bus Speed**: 400kHz Fast I2C
-  - **Peripherals**: 128×64 SSD1306 Monochrome OLED (`0x3C`) + NXP PCF8563 Real-Time Clock (`0x51`)
+  - **Peripherals**: 0.96-inch 128x64 SSD1306 Monochrome OLED (`0x3C`) + NXP PCF8563 Real-Time Clock (`0x51`)
 - **User Inputs**:
   - **MODE Button (`S1`)**: `GP0` (Active LOW, internal pull-up, level-sensitive wake capable)
   - **ACTION Button (`S2`)**: `BOOTSEL` / `QSPI_SS` (Active LOW, dual-purpose game click & bootloader pin)
 - **Power & Battery Subsystem**:
   - **Battery Voltage Sense**: `GP29` (ADC3 / Pad 41) via 100kΩ / 100kΩ divider (2.0x factor, 12-bit ADC)
   - **Charger Status (`STAT`)**: `GP1` (Pad 3) &rarr; Driven by ETA6003 `STAT` pin (Active LOW while charging, 10kΩ pullup `R9` to +3V3)
-  - **Battery Charger**: ETA6003Q3Q switching Li-Ion charging controller (`U5`) with 2.2µH power inductor (`L3`)
-  - **Voltage Regulator**: Diodes Inc. AP2112K-3.3 (`U2`) 3.3V 600mA ultra-low-dropout regulator (EN tied to slide switch `SW1`)
+  - **Battery**: 3.7V 400mAh LiPo cell
+  - **Battery Charger**: ETA6003Q3Q switching Li-Ion charging controller (`U5`) with 2.2µH power inductor (`L3`) (charges safely via USB-C even when switched off)
+  - **Voltage Regulator**: Diodes Inc. AP2112K-3.3 (`U2`) 3.3V 600mA ultra-low-dropout regulator (EN tied to physical SPDT slide switch `SW1` for 0µA standby leakage)
 - **Visual & Auditory Feedback**:
-  - **RGB Lighting**: 2× SK6812/WS2812 addressable RGB LEDs daisy-chained on `GP11` (DIN) driven by PIO state machine
-  - **Audio Buzzer**: Magnetic piezo buzzer driven via MMBT3904 NPN BJT on `GP27`
+  - **RGB Lighting**: 2x SK6812 Side-View RGB LEDs on `GP11` (single data line) driven by PIO state machine
+  - **Audio Buzzer**: Piezo buzzer driven via MMBT3904 NPN BJT on `GP27`
 - **Native USB Interface**:
   - Direct USB DP/DM routing on RP2354 pads to 16-pin USB Type-C receptacle (`J1`) with 5.1kΩ CC resistors.
   - Native CDC serial telemetry at 115200 baud, native WebUSB Picoboot in-browser flashing, and UF2 bootloader support.
@@ -72,7 +73,7 @@ This document provides the authoritative hardware reference for the Clicker proj
 | Subsystem / Feature | Active Platform (Click 4: RP2354A) | Legacy Prototype (Click 1: ESP32) | Hardware & Pinout Rationale |
 |:---|:---|:---|:---|
 | **Board Revision** | **Click 4** (`hardware/PCB/Click4/`) | **Click 1** (`hardware/PCB/Click1/`) | Production PCBA vs. Initial manual prototype |
-| **MCU Silicon** | Raspberry Pi RP2354A (Dual Cortex-M33) | ESP32-WROOM-32E (Xtensa Dual-Core) | RP2354A features 512KB RAM & 4MB internal QSPI flash |
+| **MCU Silicon** | Raspberry Pi RP2354A (Dual Cortex-M33 / Hazard3 RISC-V) | ESP32-WROOM-32E (Xtensa Dual-Core) | RP2354A features 512KB RAM & 2MB co-packaged stacked QSPI flash |
 | **Default Build Env** | `env:rp2354` (PlatformIO) | `env:esp32doit-devkit-v1` | Compiled with earlephilhower arduino-pico core |
 | **I2C SDA (Display/RTC)** | `GP2` (I2C1 SDA) | `GPIO 21` | Shared 400kHz Fast I2C bus for SSD1306 and PCF8563 |
 | **I2C SCL (Display/RTC)** | `GP3` (I2C1 SCL) | `GPIO 22` | External pull-ups to +3V3 rail |
@@ -85,7 +86,7 @@ This document provides the authoritative hardware reference for the Clicker proj
 | **Voltage Regulator** | AP2112K-3.3 (600mA Low-Dropout LDO) | HT7833 (500mA LDO) | Hardware slide switch `SW1` directly toggles `EN` line |
 | **USB Interface** | Native USB 2.0 Full Speed (Type-C) | CH340C USB-to-UART + Type-C | Direct D+/D- routing eliminates discrete bridge IC |
 | **Audio / Haptics** | Magnetic Buzzer (GP27 via MMBT3904) | N/A | High-pitch auditory feedback for clicks & game events |
-| **RGB Lighting** | 2× SK6812/WS2812 DIN on `GP11` | N/A | Dual addressable LEDs driven by PIO state machine |
+| **RGB Lighting** | 2x SK6812 Side-View RGB LEDs on `GP11` (single data line) | N/A | Dual addressable LEDs driven by PIO state machine |
 | **Real-Time Clock** | NXP PCF8563TS (I2C1: GP2/GP3) | N/A | Dedicated battery-backed 32.768kHz RTC |
 
 ---

@@ -1,37 +1,37 @@
-#include "FlappyBirdApplet.h"
+#include "FloppyBirdApplet.h"
 #include "Display.h"
 #include "system/WS2812.h"
 #include "system/SoundFX.h"
 
-void FlappyBirdApplet::preloadState() {
+void FloppyBirdApplet::preloadState() {
     // Read High Score from ESP32 / RP2354 NVS memory (checks floppy_hi first, then flappy_hi)
     prefs.begin("click_stats", true);
     highScore = prefs.getUInt("floppy_hi", prefs.getUInt("flappy_hi", 0));
     prefs.end();
 }
 
-void FlappyBirdApplet::init() {
+void FloppyBirdApplet::init() {
     jumpRequested = false;
     gameState     = STATE_IDLE;
     preloadState();
     resetGame();
 }
 
-void FlappyBirdApplet::update() {}
+void FloppyBirdApplet::update() {}
 
-void FlappyBirdApplet::draw() {
+void FloppyBirdApplet::draw() {
     extern Adafruit_SSD1306 display;
     updateAndDraw(display);
 }
 
-void FlappyBirdApplet::cleanup() {
+void FloppyBirdApplet::cleanup() {
     gameState     = STATE_IDLE;
     jumpRequested = false;
     WS2812Driver::clear();
     SoundFX::stop();
 }
 
-void FlappyBirdApplet::resetGame() {
+void FloppyBirdApplet::resetGame() {
     birdX        = 20.0f;
     birdY        = 24.0f;
     velocity     = 0.0f;
@@ -45,7 +45,7 @@ void FlappyBirdApplet::resetGame() {
     }
 }
 
-void FlappyBirdApplet::handleGameOver() {
+void FloppyBirdApplet::handleGameOver() {
     gameState = STATE_GAMEOVER;
     gameOverTime = millis();
     jumpRequested = false; // Discard any pending jump request on game over
@@ -67,7 +67,7 @@ void FlappyBirdApplet::handleGameOver() {
     }
 }
 
-void FlappyBirdApplet::updateAndDraw(Adafruit_SSD1306& disp) {
+void FloppyBirdApplet::updateAndDraw(Adafruit_SSD1306& disp) {
     unsigned long now = millis();
 
     // Read action trigger from InputManager event callback
@@ -137,10 +137,10 @@ void FlappyBirdApplet::updateAndDraw(Adafruit_SSD1306& disp) {
 
     // --- DRAWING RENDER LAYER ---
     if (gameState == STATE_IDLE) {
-#ifdef GENERATED_FLAPPYBIRDAPPLET_START_H
+#ifdef GENERATED_FLOPPYBIRDAPPLET_START_H
         // RENDER USER CUSTOM DESIGN START SCREEN (128x64)
-        disp.drawBitmap(0, 0, FlappyBirdApplet_start_bmp,
-                        FLAPPYBIRDAPPLET_START_WIDTH, FLAPPYBIRDAPPLET_START_HEIGHT,
+        disp.drawBitmap(0, 0, FloppyBirdApplet_start_bmp,
+                        FLOPPYBIRDAPPLET_START_WIDTH, FLOPPYBIRDAPPLET_START_HEIGHT,
                         SSD1306_WHITE);
 #else
         // Fallback layout if start image header is not generated
@@ -171,10 +171,10 @@ void FlappyBirdApplet::updateAndDraw(Adafruit_SSD1306& disp) {
         disp.print(currentScore);
 
     } else if (gameState == STATE_GAMEOVER) {
-#ifdef GENERATED_FLAPPYBIRDAPPLET_END_H
+#ifdef GENERATED_FLOPPYBIRDAPPLET_END_H
         // RENDER USER CUSTOM DESIGN END SCREEN (128x64)
-        disp.drawBitmap(0, 0, FlappyBirdApplet_end_bmp,
-                        FLAPPYBIRDAPPLET_END_WIDTH, FLAPPYBIRDAPPLET_END_HEIGHT,
+        disp.drawBitmap(0, 0, FloppyBirdApplet_end_bmp,
+                        FLOPPYBIRDAPPLET_END_WIDTH, FLOPPYBIRDAPPLET_END_HEIGHT,
                         SSD1306_WHITE);
 
         // Dynamically overlay score data on top of user custom screen graphic

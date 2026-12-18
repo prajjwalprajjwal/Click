@@ -1,6 +1,15 @@
-# Clicker Web Flasher & Release Infrastructure
+# Click Companion Web Flasher & Release Infrastructure
 
-Browser firmware installer and device hub for the open-source Clicker device ecosystem. Click 4 (RP2354 / RP2350) updates feature **native in-browser WebUSB flashing** via Picoboot (with drag-and-drop UF2 volume and desktop Picotool fallbacks); legacy Click 1 (ESP32) updates use Web Serial via [ESP Web Tools](https://esphome.github.io/esp-web-tools/).
+Browser firmware installer and device hub for **Click Companion** (Product 71) and the open-source Clicker ecosystem. Click 4 (RP2354A) supports **driverless Chrome WebSerial flashing** (1200-baud double-tap reset), **native in-browser WebUSB flashing** via Picoboot, and **native UF2 drag-and-drop** via `BOOTSEL`; legacy Click 1 (ESP32) prototype updates use Web Serial via [ESP Web Tools](https://esphome.github.io/esp-web-tools/).
+
+> [!NOTE]
+> **Coming Soon on Crowd Supply**: Subscribe on the [Crowd Supply pre-launch page](https://www.crowdsupply.com/product-71/click-companion) to get notified when the campaign goes live for finished small-batch units.
+>
+> **Ecosystem Links**:
+> - **GitHub (100% Free Open-Source Hardware, Firmware & Web)**: [github.com/prajjwalprajjwal/Click](https://github.com/prajjwalprajjwal/Click) (CC BY-NC-SA 4.0)
+> - **Main Site & Community Boulder Leaderboard**: [click.uprajjwal.com.np](https://click.uprajjwal.com.np)
+> - **WebSerial & WebUSB Browser Flasher**: [flashclick.uprajjwal.com.np](https://flashclick.uprajjwal.com.np)
+> - **Optional Browser Emulator & AI Applet Studio**: [clickers.club](https://clickers.club) (Optional studio for virtual OLED testing or AI prompt generation via BYOK or credits; not required to use, program, or flash Click Companion)
 
 ---
 

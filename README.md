@@ -1,6 +1,24 @@
-# Clicker Project 🎮
+# Click Companion (Click Project)
 
-Official repository for the Clicker handheld device ecosystem, encompassing production firmware, hardware schematics, PCB designs, CAD enclosure models, automated asset build pipelines, and browser-based WebUSB & WebSerial flashing tools.
+Open-source repository for **Click Companion** by Product 71 and the broader Click / Clicker handheld ecosystem, encompassing production firmware, hardware schematics, PCB designs, CAD enclosure models, automated asset build pipelines, and browser-based WebUSB & WebSerial flashing tools.
+
+> [!NOTE]
+> **Coming Soon on Crowd Supply**
+> Want a finished, small-batch **Click Companion** unit? Subscribe on the [Crowd Supply pre-launch page](https://www.crowdsupply.com/product-71/click-companion) to get notified when the campaign goes live.
+
+---
+
+## 🌐 Ecosystem Links & Open-Source Route
+
+* **Crowd Supply Pre-Launch**: [crowdsupply.com/product-71/click-companion](https://www.crowdsupply.com/product-71/click-companion) (Coming Soon on Crowd Supply; subscribe on the pre-launch page to get notified when the campaign goes live for finished small-batch units)
+* **GitHub Repository (Unified Hardware, Firmware & Web)**: [github.com/prajjwalprajjwal/Click](https://github.com/prajjwalprajjwal/Click) (CC BY-NC-SA 4.0)
+* **Main Open-Source Site & Community Boulder Leaderboard**: [click.uprajjwal.com.np](https://click.uprajjwal.com.np)
+* **WebSerial & WebUSB Browser Flasher**: [flashclick.uprajjwal.com.np](https://flashclick.uprajjwal.com.np)
+* **Browser Emulator & Optional AI Applet Studio**: [clickers.club](https://clickers.club)
+
+**Two ways to build and customize:**
+* **100% Free Open-Source Route**: Everything you need to build, modify, and flash Click Companion is free and open source in this repository (schematics, PCB files, CAD models, C++ firmware, and manual or browser flashing). No AI subscription or credits are required.
+* **Optional Studio ([Clickers.club](https://clickers.club))**: An optional browser studio where you can test applets on a virtual OLED, or use AI prompts via BYOK (bring your own key) or credits to generate, preview, flash, and download C++ source code. Clickers.club is completely optional and not required to use or program Click Companion.
 
 ---
 
@@ -67,7 +85,7 @@ Click/
 │       ├── applets/                  <-- Self-contained, modular games & apps
 │       │   ├── clicker/              <-- Sisyphus uphill clicker game & physics engine
 │       │   ├── timing_game/          <-- "Just 10 Seconds" accuracy timing game
-│       │   ├── flappy_bird/          <-- Floppy Bird arcade obstacle game
+│       │   ├── floppy_bird/          <-- Floppy Bird arcade obstacle game
 │       │   ├── settings/             <-- Hardware status, voltage & device ID screen
 │       │   └── screensaver/          <-- Snowfall particle animation on idle
 │       ├── fonts/                    <-- Custom Adafruit GFX typography headers (Rajdhani)
@@ -109,17 +127,17 @@ Detailed technical schematics and electrical specifications can be found in [`do
 
 > [!NOTE]
 > **Active Hardware & Production Platforms**:
-> - **Active Production Platform (Click 4 - RP2354A)**: Turnkey PCBA featuring the **Raspberry Pi RP2354A** MCU (Dual Cortex-M33, 512KB RAM, 4MB Flash). Features high-precision calibrated Li-Ion battery telemetry, 12MHz active sleep with $< 1\text{ mA}$ power consumption, dual SK6812 RGB LEDs, piezo sound, and PCF8563 RTC. Active default build environment: `env:rp2354`. Design files in `hardware/PCB/Click4/`.
+> - **Active Production Platform (Click Companion / Click 4 - RP2354A)**: Turnkey PCBA featuring the **Raspberry Pi RP2354A** MCU (Dual Cortex-M33 / Hazard3 RISC-V, 512KB RAM, 2MB co-packaged stacked QSPI flash, native USB 2.0 PHY with no external USB-to-UART bridge needed). Features a 0.96-inch 128x64 monochrome I2C OLED (SSD1306), dual SK6812 Side-View RGB LEDs on GP11 (single data line), piezo buzzer on GP27, PCF8563 RTC, and calibrated LiPo battery telemetry. Active default build environment: `env:rp2354`. Design files in `hardware/PCB/Click4/`.
 > - **Legacy Prototype (Click 1 - ESP32-WROOM-32E)**: Hand-assembled prototype board maintained for backward compatibility under `env:esp32doit-devkit-v1`. Design files in `hardware/PCB/Click1/`.
 > - **Power & Battery Deep-Dive**: For full architectural documentation on power management, battery discharge modeling, and silicon gotchas, read [**`docs/power_management_and_battery_architecture.md`**](docs/power_management_and_battery_architecture.md).
 
-### Active Production Hardware Specs (Click 4: RP2354A)
-- **Microcontroller**: Raspberry Pi RP2354A (Dual Cortex-M33 @ 48MHz, 512KB SRAM, 4MB on-chip Flash)
-- **Display & RTC I2C Bus**: `CLICK_I2C = Wire1` (SDA = GP2, SCL = GP3, 400kHz Fast I2C)
+### Active Production Hardware Specs (Click Companion / Click 4: RP2354A)
+- **Microcontroller**: Raspberry Pi RP2354A (Dual Cortex-M33 / Hazard3 RISC-V, 512KB SRAM, 2MB co-packaged stacked QSPI flash, native USB 2.0 PHY)
+- **Display & RTC I2C Bus**: 0.96-inch 128x64 monochrome I2C OLED (SSD1306) + PCF8563 RTC on `CLICK_I2C = Wire1` (SDA = GP2, SCL = GP3, 400kHz Fast I2C)
 - **User Inputs**: MODE = GP0 (Active LOW), ACTION = `BOOTSEL` / `QSPI_SS` (Active LOW)
-- **Power & Battery**: STAT = GP1 (Active LOW charging from ETA6003 with 10k pullup), BAT_ADC = GP29 (ADC3 via 100k/100k divider)
-- **Audio & Visual**: Buzzer = GP27 (via NPN BJT), RGB LEDs = GP11 (2× SK6812 DIN via PIO)
-- **Power Management**: Same-Button Double-Click Wake protection (double-clicking the same key within 500ms), 3-stage sleep profile (8s dim, 15s display off, 30s deep sleep at 12MHz down-clocking $< 1\text{ mA}$), I2C bus preservation (0µA idle)
+- **Power & Battery**: 3.7V 400mAh LiPo, ETA charger IC (STAT = GP1 Active LOW with 10k pullup), BAT_ADC = GP29 (ADC3 via 100k/100k divider), AP2112K-3.3V LDO with physical SPDT slide switch on EN for 0uA standby leakage (charges safely via USB-C even when switched off)
+- **Audio & Visual**: Piezo buzzer = GP27 (via NPN BJT), RGB LEDs = GP11 (2x SK6812 Side-View RGB LEDs, single data line via PIO)
+- **Power Management**: Same-Button Double-Click Wake protection (double-clicking the same key within 500ms), 3-stage sleep profile (8s dim, 15s display off, 30s deep sleep at 12MHz down-clocking `< 1mA`), I2C bus preservation (0uA idle)
 
 ### Legacy Prototype Specs (Click 1: ESP32-WROOM-32E)
 - **Microcontroller**: ESP32-WROOM-32E (Xtensa Dual-Core 240MHz, 4MB Flash)
@@ -211,8 +229,8 @@ All input debouncing, display clocking (400kHz Fast I2C), light sleep (15s), dee
 
 ### 1. Web Flasher (Recommended)
 * **Online**: Connect your device and visit [flashclick.uprajjwal.com.np](https://flashclick.uprajjwal.com.np).
-  * **Click 4 (RP2354A)**: Hold the `ACTION` button (`BOOTSEL`) while plugging in USB-C, then click **Connect & Install Firmware** to flash directly via in-browser **WebUSB (Picoboot)**. No local drivers or utilities needed.
-  * **Click 1 (ESP32)**: Connect via USB-C and flash directly via **WebSerial** using ESP Web Tools.
+  * **Click Companion / Click 4 (RP2354A)**: Supports driverless Chrome WebSerial flashing (1200-baud double-tap reset), native UF2 drag-and-drop flashing via `BOOTSEL` (hold `ACTION` while plugging in USB-C), and in-browser **WebUSB (Picoboot)**. No external USB-to-UART bridge or local drivers needed.
+  * **Click 1 (ESP32, Legacy Prototype)**: Connect via USB-C and flash directly via **WebSerial** using ESP Web Tools.
   * **Live Renaming & Community Boulder Sync**: Connect at runtime via WebSerial (115200 baud) to auto-detect device ID, personalize your custom bootscreen name, and sync clicks to the global leaderboard.
 * **Local Server**: Double-click [`run_flasher.bat`](run_flasher.bat) or run:
   ```bash
@@ -287,7 +305,7 @@ flowchart LR
 
 ### 2. Anti-Cheat & Physical Rate Limiting 🛡️
 * The Cloudflare Worker enforces strict human-velocity checks on every sync request:
-  * Delta clicks are validated against elapsed time between syncs (enforcing a physical maximum cap of ~15–20 clicks per second).
+  * Delta clicks are validated against elapsed time between syncs (enforcing a physical maximum cap of ~15-20 clicks per second).
   * Excessive or impossible spikes are flagged and rejected, ensuring the Community Boulder and leaderboard rankings remain authentic.
   * Every sync transaction is immutably audited in the `sync_log` table with delta claims and hash signatures.
 
@@ -310,8 +328,10 @@ The firmware exposes a high-speed telemetry interface over USB CDC serial (11520
 * `PING` &rarr; Returns heartbeat response: `{"event":"pong"}`
 
 ### 5. Live Links & Deployment
+* **Crowd Supply Pre-Launch**: [crowdsupply.com/product-71/click-companion](https://www.crowdsupply.com/product-71/click-companion) (Coming Soon on Crowd Supply; subscribe to get notified when the campaign goes live)
 * **Live Community Leaderboard**: [click.uprajjwal.com.np](https://click.uprajjwal.com.np)
 * **Web Flasher & Device Hub**: [flashclick.uprajjwal.com.np](https://flashclick.uprajjwal.com.np)
+* **Browser Emulator & Optional AI Applet Studio**: [clickers.club](https://clickers.club)
 * **Backend Source & Deployment Guide**: [`server/README.md`](server/README.md)
 
 ---

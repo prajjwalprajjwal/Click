@@ -5,9 +5,9 @@
 #ifndef GENERATED_ALL_ASSETS_H
 #define GENERATED_ALL_ASSETS_H
 
-#include "FlappyBirdApplet_char.h"
-#include "FlappyBirdApplet_end.h"
-#include "FlappyBirdApplet_start.h"
+#include "FloppyBirdApplet_char.h"
+#include "FloppyBirdApplet_end.h"
+#include "FloppyBirdApplet_start.h"
 #include "bootscreen.h"
 
 #endif // GENERATED_ALL_ASSETS_H

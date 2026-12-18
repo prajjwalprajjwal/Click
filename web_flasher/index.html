@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Click Firmware Flasher</title>
-  <meta name="description" content="Browser firmware installer for Clicker RP2354 devices.">
+  <title>Click Companion Firmware Flasher</title>
+  <meta name="description" content="Browser firmware installer for Click Companion (RP2354A) and Clicker devices.">
 
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -34,8 +34,13 @@
         <span class="pulse-dot"></span>
         <span>Official Web Installer</span>
       </div>
-      <h1 class="title">Click Firmware Flasher</h1>
-      <p class="subtitle">Firmware tools for Clicker RP2354 devices.</p>
+      <h1 class="title">Click Companion Flasher</h1>
+      <p class="subtitle">Driverless browser firmware installer and telemetry sync for Click Companion (RP2354A).</p>
+      <p style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-secondary);">
+        <strong>Coming Soon on Crowd Supply:</strong>
+        <a href="https://www.crowdsupply.com/product-71/click-companion" target="_blank" rel="noopener" style="color: #34d399; text-decoration: underline;">Subscribe on the pre-launch page</a>
+        to get notified when the campaign goes live.
+      </p>
     </header>
 
     <!-- Main Grid -->
@@ -213,9 +218,8 @@
             </div>
             <ul
               style="margin-left:1.15rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.25rem;line-height:1.45;font-size:0.84rem;">
-              <li><strong>Browser:</strong> Requires Web Serial API (Google Chrome, MS Edge, Brave, Opera on Desktop).
-              </li>
-              <li><strong>Drivers:</strong> Native USB PICOBOOT interface (RP2350/RP2354).</li>
+              <li><strong>Browser:</strong> Requires Chrome, Edge, Brave, or Opera on Desktop (WebUSB / WebSerial).</li>
+              <li><strong>Flashing:</strong> Native USB 2.0 PHY on RP2354A supports driverless Chrome WebSerial (1200-baud double-tap reset), WebUSB Picoboot, and UF2 drag-and-drop via BOOTSEL.</li>
             </ul>
           </div>
         </div>
@@ -358,7 +362,7 @@
             </div>
             <div class="hud-metric-box">
               <div class="hud-label">Floppy Bird Best</div>
-              <div id="hud-flappy" class="hud-value" style="color:#38bdf8;">--</div>
+              <div id="hud-floppy" class="hud-value" style="color:#38bdf8;">--</div>
             </div>
             <div class="hud-metric-box">
               <div class="hud-label">Hardware Serial / Chip</div>
@@ -411,7 +415,16 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <p>Clicker &bull; Hardware Firmware Utility</p>
+      <p>Click Companion &bull; Product 71 &bull; Open-Source Firmware & Hardware (CC BY-NC-SA 4.0)</p>
+      <p style="margin-top: 0.45rem; font-size: 0.84rem; color: var(--text-secondary);">
+        <a href="https://www.crowdsupply.com/product-71/click-companion" target="_blank" rel="noopener" style="color: #34d399;">Crowd Supply (Pre-Launch)</a> &bull;
+        <a href="https://github.com/prajjwalprajjwal/Click" target="_blank" rel="noopener" style="color: var(--text-secondary);">GitHub (Free Open-Source)</a> &bull;
+        <a href="https://click.uprajjwal.com.np" target="_blank" rel="noopener" style="color: var(--text-secondary);">Leaderboard</a> &bull;
+        <a href="https://clickers.club" target="_blank" rel="noopener" style="color: var(--text-secondary);">Clickers.club (Optional Studio)</a>
+      </p>
+      <p style="margin-top: 0.35rem; font-size: 0.78rem; color: var(--text-muted);">
+        All schematics, CAD, C++ firmware, and flashing tools are 100% free and open source. Clickers.club is an optional browser emulator and AI applet studio (BYOK or credits), never required to use or program Click Companion.
+      </p>
     </footer>
   </div>
 
@@ -428,8 +441,8 @@
       </div>
       <h3 id="modal-unsupported-title" class="modal-title">Unsupported Browser</h3>
       <p class="modal-body">
-        Web flashing requires a Chromium-based browser (Chrome, Edge, Brave, or Opera) — Firefox and Safari don't
-        support this. Please switch browsers, or use the Desktop CLI / flash_device.bat option instead.
+        Web flashing requires a Chromium-based browser (Chrome, Edge, Brave, or Opera). Firefox and Safari do not
+        support this. Please switch browsers, or use the Desktop CLI / flash_device.bat option, or drag-and-drop the UF2 file in BOOTSEL mode.
       </p>
       <div class="modal-actions">
         <a href="#manual-section" class="btn-primary" id="btn-modal-manual"

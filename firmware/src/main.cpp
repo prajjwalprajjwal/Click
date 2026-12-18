@@ -11,7 +11,7 @@
 // Modular Applets
 #include "applets/clicker/CounterApplet.h"
 #include "applets/timing_game/TimingGameApplet.h"
-#include "applets/flappy_bird/FlappyBirdApplet.h"
+#include "applets/floppy_bird/FloppyBirdApplet.h"
 #include "applets/settings/SettingsApplet.h"
 #include "applets/screensaver/HomeApplet.h"
 
@@ -29,7 +29,7 @@ HomeApplet homeApplet;
 CounterApplet counterApplet;
 TimingGameApplet timingGameApplet;
 SettingsApplet settingsApplet;
-FlappyBirdApplet flappyBirdApplet;
+FloppyBirdApplet floppyBirdApplet;
 
 void onModeButtonClick() {
     if (osManager.recordActivity(1)) {
@@ -124,7 +124,7 @@ void setup() {
 
     // Early preload of state so telemetry can answer immediately even during boot
     counterApplet.preloadState();
-    flappyBirdApplet.preloadState();
+    floppyBirdApplet.preloadState();
     timingGameApplet.preloadState();
     sysPrefs.begin("sys_uptime", false);
     totalUptimeMinutes = sysPrefs.getUInt("minutes", 0);
@@ -245,7 +245,7 @@ void setup() {
     // Register playable main applets (index 0 is active on boot)
     osManager.registerApplet(&counterApplet);     // index 0: Clicker (Default on boot)
     osManager.registerApplet(&timingGameApplet);  // index 1: Just Ten
-    osManager.registerApplet(&flappyBirdApplet);  // index 2: Floppy Bird
+    osManager.registerApplet(&floppyBirdApplet);  // index 2: Floppy Bird
     osManager.registerApplet(&settingsApplet);    // index 3: Settings (Hold MODE)
     
     // Set snowfall applet as screensaver on inactivity
@@ -290,12 +290,12 @@ static void handleSerialTelemetry() {
                     }
 
                     uint64_t clicks = counterApplet.getLifetimeClicks();
-                    uint16_t flappy = flappyBirdApplet.getHighScore();
+                    uint16_t floppy = floppyBirdApplet.getHighScore();
                     double justTen = timingGameApplet.getBestTimeSec();
                     uint32_t uptimeHrs = totalUptimeMinutes / 60;
 
                     Serial.printf("{\"event\":\"stats\",\"name\":\"%s\",\"chip_id\":\"%s\",\"clicks\":%llu,\"flappy\":%u,\"floppy\":%u,\"just_ten\":%.4f,\"uptime_hrs\":%u}\n",
-                                  dName, chipId, clicks, flappy, flappy, justTen, uptimeHrs);
+                                  dName, chipId, clicks, floppy, floppy, justTen, uptimeHrs);
                 } else if (strstr(cmdBuf, "SET_NAME") != nullptr || strstr(cmdBuf, "RENAME") != nullptr) {
                     char* p = strstr(cmdBuf, "SET_NAME");
                     uint8_t kwLen = p ? 8 : 6;
@@ -339,15 +339,15 @@ static void handleSerialTelemetry() {
                             counterApplet.setLifetimeClicks(val);
                         }
                     }
-                    char* pFlappy = strstr(cmdBuf, "FLOPPY=");
-                    if (pFlappy) {
-                        uint16_t val = static_cast<uint16_t>(strtoul(pFlappy + 7, nullptr, 10));
-                        flappyBirdApplet.setHighScore(val);
+                    char* pFloppy = strstr(cmdBuf, "FLOPPY=");
+                    if (pFloppy) {
+                        uint16_t val = static_cast<uint16_t>(strtoul(pFloppy + 7, nullptr, 10));
+                        floppyBirdApplet.setHighScore(val);
                     } else {
-                        pFlappy = strstr(cmdBuf, "FLAPPY=");
-                        if (pFlappy) {
-                            uint16_t val = static_cast<uint16_t>(strtoul(pFlappy + 7, nullptr, 10));
-                            flappyBirdApplet.setHighScore(val);
+                        pFloppy = strstr(cmdBuf, "FLAPPY=");
+                        if (pFloppy) {
+                            uint16_t val = static_cast<uint16_t>(strtoul(pFloppy + 7, nullptr, 10));
+                            floppyBirdApplet.setHighScore(val);
                         }
                     }
                     char* pJustTen = strstr(cmdBuf, "JUST_TEN=");
@@ -360,8 +360,8 @@ static void handleSerialTelemetry() {
                     Serial.printf("{\"event\":\"stats_restored\",\"name\":\"%s\",\"clicks\":%llu,\"flappy\":%u,\"floppy\":%u,\"just_ten\":%.4f}\n",
                                   DeviceInfo::getCustomName(),
                                   counterApplet.getLifetimeClicks(),
-                                  flappyBirdApplet.getHighScore(),
-                                  flappyBirdApplet.getHighScore(),
+                                  floppyBirdApplet.getHighScore(),
+                                  floppyBirdApplet.getHighScore(),
                                   timingGameApplet.getBestTimeSec());
                 } else if (strstr(cmdBuf, "PING") != nullptr) {
                     Serial.println("{\"event\":\"pong\"}");

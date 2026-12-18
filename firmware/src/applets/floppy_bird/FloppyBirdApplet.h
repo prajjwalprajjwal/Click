@@ -1,5 +1,5 @@
-#ifndef FLAPPY_BIRD_APPLET_H
-#define FLAPPY_BIRD_APPLET_H
+#ifndef FLOPPY_BIRD_APPLET_H
+#define FLOPPY_BIRD_APPLET_H
 
 #include <Arduino.h>
 #include <Adafruit_GFX.h>
@@ -12,11 +12,11 @@
   #include "generated_assets/all_assets.h"
 #endif
 
-// Bird sprite — uses FlappyBirdApplet_char.png if converted, otherwise falls back to hardcoded 14x9 bitmap
-#ifdef GENERATED_FLAPPYBIRDAPPLET_CHAR_H
-  #define BIRD_WIDTH  FLAPPYBIRDAPPLET_CHAR_WIDTH
-  #define BIRD_HEIGHT FLAPPYBIRDAPPLET_CHAR_HEIGHT
-  #define bird_bmp    FlappyBirdApplet_char_bmp
+// Bird sprite — uses FloppyBirdApplet_char.png if converted, otherwise falls back to hardcoded 14x9 bitmap
+#ifdef GENERATED_FLOPPYBIRDAPPLET_CHAR_H
+  #define BIRD_WIDTH  FLOPPYBIRDAPPLET_CHAR_WIDTH
+  #define BIRD_HEIGHT FLOPPYBIRDAPPLET_CHAR_HEIGHT
+  #define bird_bmp    FloppyBirdApplet_char_bmp
 #else
   // Fallback: hardcoded 14x9 pixel bird sprite
   #define BIRD_WIDTH  14
@@ -28,7 +28,7 @@
   };
 #endif
 
-class FlappyBirdApplet : public Applet {
+class FloppyBirdApplet : public Applet {
 private:
     enum GameState : uint8_t {
         STATE_IDLE     = 0,
@@ -106,6 +106,4 @@ public:
     }
 };
 
-using FloppyBirdApplet = FlappyBirdApplet;
-
-#endif // FLAPPY_BIRD_APPLET_H
+#endif // FLOPPY_BIRD_APPLET_H
