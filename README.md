@@ -14,7 +14,7 @@ Open-source repository for **Click Companion** by Product 71 and the broader Cli
 * **GitHub Repository (Unified Hardware, Firmware & Web)**: [github.com/prajjwalprajjwal/Click](https://github.com/prajjwalprajjwal/Click) (CC BY-NC-SA 4.0)
 * **Main Open-Source Site & Community Boulder Leaderboard**: [click.uprajjwal.com.np](https://click.uprajjwal.com.np)
 * **WebSerial & WebUSB Browser Flasher**: [flashclick.uprajjwal.com.np](https://flashclick.uprajjwal.com.np)
-* **Browser Emulator & Optional AI Applet Studio**: [clickers.club](https://clickers.club)
+* **Browser Emulator & AI Applet Studio**: [clickers.club](https://clickers.club)
 
 **Two ways to build and customize:**
 * **100% Free Open-Source Route**: Everything you need to build, modify, and flash Click Companion is free and open source in this repository (schematics, PCB files, CAD models, C++ firmware, and manual or browser flashing). No AI subscription or credits are required.
